@@ -1,0 +1,6 @@
+{
+  "name": "Antamina — Atlas Geológico y Mineralógico",
+  "description": "Plataforma interactiva de Mineralogía y Petrología sobre el yacimiento skarn polimetálico de Antamina (Cu-Zn-Ag-Mo), con perfil geológico de 5 pilares y catálogo de 16 especies minerales con microscopía óptica PPL y XPL.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
