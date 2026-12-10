@@ -3,14 +3,11 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState } from 'react';
+import React from 'react';
 import { GeologicalProfileSection } from './components/GeologicalProfileSection';
 import { MineralCatalogSection } from './components/MineralCatalogSection';
-import { OralGuideModal } from './components/OralGuideModal';
 
 export default function App() {
-  const [isGuideOpen, setIsGuideOpen] = useState<boolean>(false);
-
   return (
     <div className="min-h-screen flex flex-col bg-white text-slate-900">
       {/* Top Bar Contract: [Brand title, one line] — [4 nav links] — [1 primary action] */}
@@ -45,22 +42,21 @@ export default function App() {
               Alteración y Mena
             </a>
             <a
-              href="#catalogo"
+              href="#procesamiento"
               className="hover:text-slate-900 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
             >
-              Catálogo (16)
+              Procesamiento
             </a>
           </nav>
 
           {/* Zone 3: 1 Primary Action */}
           <div className="flex items-center shrink-0">
-            <button
-              type="button"
-              onClick={() => setIsGuideOpen(true)}
-              className="px-4 py-2 text-xs font-medium bg-slate-900 text-white rounded-lg hover:bg-slate-800 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            <a
+              href="#catalogo"
+              className="px-4 py-2 text-xs font-medium bg-slate-900 text-white rounded-lg hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
             >
-              Guía de Exposición
-            </button>
+              Catálogo (16)
+            </a>
           </div>
         </div>
       </header>
@@ -127,8 +123,6 @@ export default function App() {
           </div>
         </div>
       </footer>
-
-      <OralGuideModal isOpen={isGuideOpen} onClose={() => setIsGuideOpen(false)} />
     </div>
   );
 }
