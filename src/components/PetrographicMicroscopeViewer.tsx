@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { RotateCw, ExternalLink, Eye, Layers, Sparkles } from 'lucide-react';
 import { MineralPlate, MineralSpecies } from '../types/geology';
+import { MineralSpecimenArt } from './MineralSpecimenArt';
 
 interface PetrographicMicroscopeViewerProps {
   mineral: MineralSpecies;
@@ -30,102 +31,18 @@ export const PetrographicMicroscopeViewer: React.FC<PetrographicMicroscopeViewer
   const isXplMode = activePlate.id === 'xpl';
   const hasRealPhoto = Boolean(activePlate.photoUrl);
 
-  const renderHandSpecimenSvg = () => {
-    const primary = opt.pplBaseColor;
-    const secondary = opt.pplSecondaryColor;
-    const isMetallic = mineral.physicalProperties.luster.toLowerCase().includes('metálico');
-
-    return (
-      <div className="relative w-full h-full flex flex-col items-center justify-center bg-slate-100 p-6 select-none">
-        <svg viewBox="0 0 360 240" className="w-full max-w-[340px] h-auto" aria-label={`Morfología cristalina de ${mineral.name}`}>
-          <defs>
-            <linearGradient id={`grad-${mineral.id}`} x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor={primary} stopOpacity={isMetallic ? 1 : 0.85} />
-              <stop offset="55%" stopColor={secondary} stopOpacity={isMetallic ? 0.95 : 0.72} />
-              <stop offset="100%" stopColor="#1e293b" stopOpacity={isMetallic ? 0.88 : 0.35} />
-            </linearGradient>
-            <linearGradient id={`facet-${mineral.id}`} x1="0%" y1="100%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor={secondary} stopOpacity="0.9" />
-              <stop offset="100%" stopColor="#ffffff" stopOpacity={isMetallic ? 0.65 : 0.5} />
-            </linearGradient>
-          </defs>
-
-          {/* Host rock matrix base */}
-          <path
-            d="M48 188 L92 146 L268 144 L312 188 L278 212 L84 212 Z"
-            fill="#475569"
-            stroke="#334155"
-            strokeWidth="1.5"
-          />
-          <path d="M92 146 L160 156 L268 144 L232 184 L120 186 Z" fill="#64748b" opacity="0.55" />
-
-          {/* Crystal Habit Geometry */}
-          {opt.hasCubicHabit ? (
-            <g transform="translate(115, 42)">
-              {/* Main Cube */}
-              <polygon points="20,40 90,22 145,48 75,68" fill={`url(#facet-${mineral.id})`} stroke="#0f172a" strokeWidth="1.4" />
-              <polygon points="20,40 75,68 75,134 20,104" fill={`url(#grad-${mineral.id})`} stroke="#0f172a" strokeWidth="1.4" />
-              <polygon points="75,68 145,48 145,114 75,134" fill={secondary} stroke="#0f172a" strokeWidth="1.4" />
-              {/* Striations */}
-              <line x1="26" y1="54" x2="69" y2="76" stroke="#0f172a" strokeOpacity="0.28" strokeWidth="1" />
-              <line x1="26" y1="68" x2="69" y2="90" stroke="#0f172a" strokeOpacity="0.28" strokeWidth="1" />
-              <line x1="26" y1="82" x2="69" y2="104" stroke="#0f172a" strokeOpacity="0.28" strokeWidth="1" />
-              {/* Secondary Intergrown Cube */}
-              <polygon points="-14,76 28,62 56,82 14,96" fill={`url(#facet-${mineral.id})`} stroke="#0f172a" strokeWidth="1.2" />
-              <polygon points="-14,76 14,96 14,132 -14,112" fill={primary} stroke="#0f172a" strokeWidth="1.2" />
-              <polygon points="14,96 56,82 56,118 14,132" fill={secondary} stroke="#0f172a" strokeWidth="1.2" />
-            </g>
-          ) : opt.hasFibrousHabit ? (
-            <g transform="translate(75, 48)">
-              {[-28, -18, -9, 0, 9, 18, 28, 36].map((angle, i) => (
-                <g key={i} transform={`translate(105, 112) rotate(${angle})`}>
-                  <polygon
-                    points="-6,0 -2,-86 2,-92 6,-86 5,0"
-                    fill={`url(#grad-${mineral.id})`}
-                    stroke="#1e293b"
-                    strokeWidth="0.9"
-                  />
-                  <line x1="0" y1="-4" x2="0" y2="-84" stroke="#ffffff" strokeOpacity="0.35" strokeWidth="0.8" />
-                </g>
-              ))}
-            </g>
-          ) : opt.hasZonedGrowth ? (
-            <g transform="translate(110, 42)">
-              {/* Dodecahedral Garnet Cluster */}
-              <polygon points="70,12 118,36 128,88 92,128 36,120 18,70 36,28" fill={`url(#grad-${mineral.id})`} stroke="#0f172a" strokeWidth="1.4" />
-              <polygon points="70,12 96,52 70,92 38,60" fill={`url(#facet-${mineral.id})`} stroke="#0f172a" strokeWidth="1" opacity="0.85" />
-              <polygon points="96,52 128,88 92,128 70,92" fill={secondary} stroke="#0f172a" strokeWidth="1" opacity="0.8" />
-              <polygon points="38,60 70,92 36,120 18,70" fill={primary} stroke="#0f172a" strokeWidth="1" opacity="0.7" />
-            </g>
-          ) : (
-            <g transform="translate(95, 36)">
-              {/* Prismatic / Massive Crystal Cluster */}
-              <polygon points="48,18 82,4 114,22 110,126 48,128" fill={`url(#grad-${mineral.id})`} stroke="#0f172a" strokeWidth="1.3" />
-              <polygon points="82,4 114,22 86,44 52,24" fill={`url(#facet-${mineral.id})`} stroke="#0f172a" strokeWidth="1.1" />
-              <polygon points="104,48 134,34 156,56 146,130 104,128" fill={secondary} stroke="#0f172a" strokeWidth="1.2" />
-              <polygon points="18,64 46,50 68,72 64,132 18,132" fill={`url(#facet-${mineral.id})`} stroke="#0f172a" strokeWidth="1.2" />
-            </g>
-          )}
-
-          {/* Scale indicator 1 cm */}
-          <g transform="translate(248, 222)">
-            <line x1="0" y1="0" x2="64" y2="0" stroke="#0f172a" strokeWidth="2" />
-            <line x1="0" y1="-4" x2="0" y2="4" stroke="#0f172a" strokeWidth="1.5" />
-            <line x1="64" y1="-4" x2="64" y2="4" stroke="#0f172a" strokeWidth="1.5" />
-            <text x="32" y="-6" textAnchor="middle" className="fill-slate-700 text-[10px] font-mono">
-              1.0 cm
-            </text>
-          </g>
-        </svg>
-
-        <div className="mt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-slate-600 font-mono">
-          <span>Sistema: {mineral.physicalProperties.crystalSystem}</span>
-          <span aria-hidden="true">·</span>
-          <span>Brillo: {mineral.physicalProperties.luster}</span>
-        </div>
+  const renderHandSpecimenSvg = () => (
+    <div className="relative w-full h-full flex flex-col bg-slate-100">
+      <div className="flex-1 min-h-[260px]">
+        <MineralSpecimenArt mineral={mineral} />
       </div>
-    );
-  };
+      <div className="py-2 px-4 bg-white/90 border-t border-slate-200 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-slate-600 font-mono">
+        <span>Sistema: {mineral.physicalProperties.crystalSystem}</span>
+        <span aria-hidden="true">·</span>
+        <span>Brillo: {mineral.physicalProperties.luster}</span>
+      </div>
+    </div>
+  );
 
   const renderStreakAndMohsPlate = () => {
     const mohsPercent = ((mineral.physicalProperties.mohsNumeric - 0.5) / 9.5) * 100;

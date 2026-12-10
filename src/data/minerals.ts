@@ -146,8 +146,8 @@ export const MINERALS_CATALOG: MineralSpecies[] = [
         shortLabel: '01 · Muestra de Mano',
         title: 'Muestra de Mano: Pátina Iridiscente',
         sourceAttribution: 'Colección Macro · Yacimiento Antamina / MINDAT.org',
-        caption: 'Bornita violeta-azulada iridiscente intercrecida con calcopirita dorada y cuarzo.',
-        photoUrl: '/src/assets/images/ore_chalcopyrite_bornite_1796836330002.jpg',
+        caption: 'Bornita violeta-azulada iridiscente ("pecho de paloma") sobre matriz oscura de skarn.',
+        photoUrl: '/src/assets/images/specimen_bornita_1796863165390.jpg',
       },
       {
         id: 'streak-cleavage',
@@ -253,7 +253,6 @@ export const MINERALS_CATALOG: MineralSpecies[] = [
         title: 'Luz Normal Reflejada (PPL · 200x)',
         sourceAttribution: 'Sección Pulida · VirtualMic (Univ. of Toronto)',
         caption: 'Matriz gris medio con cientos de microgotas amarillas de calcopirita diseminadas.',
-        photoUrl: '/src/assets/images/microscope_ppl_sulfides_1796836330704.jpg',
       },
       {
         id: 'xpl',
@@ -329,8 +328,8 @@ export const MINERALS_CATALOG: MineralSpecies[] = [
         shortLabel: '01 · Muestra de Mano',
         title: 'Muestra de Mano: Cubos Metálicos Plateados',
         sourceAttribution: 'Colección Macro · Yacimiento Antamina / MINDAT.org',
-        caption: 'Cristales cúbicos gris plomo plateado con escalones de exfoliación junto a esfalerita y calcita.',
-        photoUrl: '/src/assets/images/ore_sphalerite_galena_1796836330226.jpg',
+        caption: 'Cristales cúbicos gris plomo plateado con escalones de exfoliación a 90° sobre matriz carbonatada.',
+        photoUrl: '/src/assets/images/specimen_galena_1796863167565.jpg',
       },
       {
         id: 'streak-cleavage',
@@ -421,7 +420,8 @@ export const MINERALS_CATALOG: MineralSpecies[] = [
         shortLabel: '01 · Muestra de Mano',
         title: 'Muestra de Mano: Agregados Laminares Grises',
         sourceAttribution: 'Colección Macro · Yacimiento Antamina / MINDAT.org',
-        caption: 'Hojuelas hexagonales gris-azulado metálico sobre vetillas de cuarzo lechoso.',
+        caption: 'Hojuelas hexagonales gris-azulado metálico sobre vetilla de cuarzo lechoso.',
+        photoUrl: '/src/assets/images/specimen_molibdenita_1796863166385.jpg',
       },
       {
         id: 'streak-cleavage',
@@ -510,7 +510,8 @@ export const MINERALS_CATALOG: MineralSpecies[] = [
         shortLabel: '01 · Muestra de Mano',
         title: 'Muestra de Mano: Masas Compactas Gris Oscuras',
         sourceAttribution: 'Colección Macro · Yacimiento Antamina / MINDAT.org',
-        caption: 'Agregado compacto gris acerado asociado a bornita en zonas superiores de alta ley.',
+        caption: 'Agregado compacto gris acerado-azulado con fractura concoidea sobre matriz de skarn.',
+        photoUrl: '/src/assets/images/specimen_calcosina_1796863382919.jpg',
       },
       {
         id: 'streak-cleavage',
@@ -601,7 +602,8 @@ export const MINERALS_CATALOG: MineralSpecies[] = [
         shortLabel: '01 · Muestra de Mano',
         title: 'Muestra de Mano: Cristales Aciculares Estriados',
         sourceAttribution: 'Colección Macro · Yacimiento Antamina / MINDAT.org',
-        caption: 'Agujas metálicas gris estaño incluidas en matriz de cuarzo y calcopirita.',
+        caption: 'Agujas metálicas blanco-estaño estriadas incluidas en matriz de cuarzo lechoso.',
+        photoUrl: '/src/assets/images/specimen_bismutinita_1796863382498.jpg',
       },
       {
         id: 'streak-cleavage',
@@ -690,7 +692,8 @@ export const MINERALS_CATALOG: MineralSpecies[] = [
         shortLabel: '01 · Muestra de Mano',
         title: 'Muestra de Mano: Cristales Tetraédricos Grises',
         sourceAttribution: 'Colección Macro · Yacimiento Antamina / MINDAT.org',
-        caption: 'Masas y tetraedros gris acero oscuro sobre matriz de cuarzo y galena.',
+        caption: 'Tetraedros gris acero metálico con caras triangulares nítidas sobre matriz carbonatada.',
+        photoUrl: '/src/assets/images/specimen_tetraedrita_1796863382743.jpg',
       },
       {
         id: 'streak-cleavage',
@@ -781,8 +784,8 @@ export const MINERALS_CATALOG: MineralSpecies[] = [
         shortLabel: '01 · Muestra de Mano',
         title: 'Muestra de Mano: Cubos Estriados en Matriz',
         sourceAttribution: 'Colección Macro · Yacimiento Antamina / MINDAT.org',
-        caption: 'Cubos amarillo pálido con estrías de crecimiento junto a bornita y cuarzo.',
-        photoUrl: '/src/assets/images/ore_chalcopyrite_bornite_1796836330002.jpg',
+        caption: 'Cubos amarillo latón pálido con estrías de crecimiento paralelas en caras cristalinas.',
+        photoUrl: '/src/assets/images/specimen_pirita_1796863166188.jpg',
       },
       {
         id: 'streak-cleavage',
@@ -797,7 +800,6 @@ export const MINERALS_CATALOG: MineralSpecies[] = [
         title: 'Luz Normal Reflejada (PPL · 200x)',
         sourceAttribution: 'Sección Pulida · VirtualMic (Univ. of Toronto)',
         caption: 'Cubos blanco-crema muy luminosos y con relieve marcado rodeados de calcopirita y esfalerita.',
-        photoUrl: '/src/assets/images/microscope_ppl_sulfides_1796836330704.jpg',
       },
       {
         id: 'xpl',
@@ -871,8 +873,8 @@ export const MINERALS_CATALOG: MineralSpecies[] = [
         shortLabel: '01 · Muestra de Mano',
         title: 'Muestra de Mano: Prismas Hexagonales Vítreos',
         sourceAttribution: 'Colección Macro · Yacimiento Antamina / MINDAT.org',
-        caption: 'Prismas translúcidos terminados en pirámide hexagonal acompañando sulfuros de cobre.',
-        photoUrl: '/src/assets/images/ore_chalcopyrite_bornite_1796836330002.jpg',
+        caption: 'Prismas hexagonales translúcidos con terminación piramidal sobre matriz porfirítica.',
+        photoUrl: '/src/assets/images/specimen_cuarzo_1796863169146.jpg',
       },
       {
         id: 'streak-cleavage',
@@ -962,8 +964,8 @@ export const MINERALS_CATALOG: MineralSpecies[] = [
         shortLabel: '01 · Muestra de Mano',
         title: 'Muestra de Mano: Mármol Blanco y Romboedros',
         sourceAttribution: 'Colección Macro · Yacimiento Antamina / MINDAT.org',
-        caption: 'Calcita blanca espática y mármol cristalino en contacto directo con el exoskarn de granate.',
-        photoUrl: '/src/assets/images/rock_skarn_contact_1796836329809.jpg',
+        caption: 'Cristales romboédricos translúcidos de calcita con planos escalonados de exfoliación.',
+        photoUrl: '/src/assets/images/specimen_calcita_1796863383590.jpg',
       },
       {
         id: 'streak-cleavage',
@@ -1163,8 +1165,7 @@ export const MINERALS_CATALOG: MineralSpecies[] = [
         shortLabel: '04 · Microscopio XPL',
         title: 'Nicoles Cruzados (XPL · 2.º Orden)',
         sourceAttribution: 'Petrografía Óptica · VirtualMic / Antamina',
-        caption: 'Colores intensos de interferencia azul, magenta y naranja rodeando granates isotrópicos.',
-        photoUrl: '/src/assets/images/microscope_xpl_skarn_1796836330261.jpg',
+        caption: 'Colores intensos de interferencia azul, magenta y naranja en secciones prismáticas con clivaje ~87°.',
       },
       {
         id: 'paragenesis',
@@ -1230,9 +1231,10 @@ export const MINERALS_CATALOG: MineralSpecies[] = [
       {
         id: 'hand-specimen',
         shortLabel: '01 · Muestra de Mano',
-        title: 'Muestra de Mano: Agregados Verde Pistacho',
+        title: 'Muestra de Mano: Prismas Verde Pistacho',
         sourceAttribution: 'Colección Macro · Yacimiento Antamina / MINDAT.org',
-        caption: 'Venas y parches verde pistacho brillante reemplazando skarn marrón y pórfido.',
+        caption: 'Cristales prismáticos estriados verde pistacho brillante sobre matriz de skarn.',
+        photoUrl: '/src/assets/images/specimen_epidota_1796863168013.jpg',
       },
       {
         id: 'streak-cleavage',
@@ -1254,7 +1256,6 @@ export const MINERALS_CATALOG: MineralSpecies[] = [
         title: 'Nicoles Cruzados (XPL · Colores Arlequín)',
         sourceAttribution: 'Petrografía Óptica · VirtualMic / Antamina',
         caption: 'Bandas intensas verde lima, fucsia y azul en el mismo cristal debido a variación de Fe³⁺.',
-        photoUrl: '/src/assets/images/microscope_xpl_skarn_1796836330261.jpg',
       },
       {
         id: 'paragenesis',
@@ -1321,7 +1322,8 @@ export const MINERALS_CATALOG: MineralSpecies[] = [
         shortLabel: '01 · Muestra de Mano',
         title: 'Muestra de Mano: Octaedros Negros Magnéticos',
         sourceAttribution: 'Colección Macro · Yacimiento Antamina / MINDAT.org',
-        caption: 'Masas granulares y octaedros negro metálico fuertemente atraídos por imán de mano.',
+        caption: 'Octaedros negro hierro brillantes con caras triangulares sobre matriz oscura de skarn.',
+        photoUrl: '/src/assets/images/specimen_magnetita_1796863382603.jpg',
       },
       {
         id: 'streak-cleavage',
@@ -1410,7 +1412,8 @@ export const MINERALS_CATALOG: MineralSpecies[] = [
         shortLabel: '01 · Muestra de Mano',
         title: 'Muestra de Mano: Agregados Fibrosos Blancos',
         sourceAttribution: 'Colección Macro · Yacimiento Antamina / MINDAT.org',
-        caption: 'Haces fibrosos sedosos de color blanco en el límite exacto entre mármol y exoskarn.',
+        caption: 'Abanicos fibrosos blanco níveo de brillo sedoso en contacto con mármol-skarn.',
+        photoUrl: '/src/assets/images/specimen_wollastonita_1796863383540.jpg',
       },
       {
         id: 'streak-cleavage',

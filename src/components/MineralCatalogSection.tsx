@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight, Search, Microscope } from 'lucide-react';
 import { MINERALS_CATALOG } from '../data/minerals';
 import { MineralClassification, MineralSpecies } from '../types/geology';
 import { PetrographicMicroscopeViewer } from './PetrographicMicroscopeViewer';
+import { MineralSpecimenArt } from './MineralSpecimenArt';
 
 export const MineralCatalogSection: React.FC = () => {
   const [classFilter, setClassFilter] = useState<'Todos' | MineralClassification>('Todos');
@@ -339,49 +340,60 @@ export const MineralCatalogSection: React.FC = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {filteredMinerals.map((mineral) => {
                 const isActive = mineral.id === selectedMineral.id;
+                const specimenPhoto = mineral.plates[0]?.photoUrl;
                 return (
                   <button
                     key={mineral.id}
                     type="button"
                     onClick={() => handleSelectMineral(mineral.id, true)}
-                    className={`text-left p-4 rounded-xl border transition-all cursor-pointer flex flex-col justify-between gap-3 ${
+                    className={`text-left rounded-xl border transition-all cursor-pointer flex flex-col justify-between overflow-hidden ${
                       isActive
                         ? 'bg-white border-blue-700 ring-2 ring-blue-700/15 shadow-sm'
                         : 'bg-white border-slate-200 hover:border-slate-300 hover:shadow-sm'
                     }`}
                   >
-                    <div>
-                      <div className="flex items-center justify-between gap-2 text-xs font-mono text-slate-500">
-                        <span>{mineral.catalogCode}</span>
-                        <span
-                          className={
-                            mineral.classification === 'Mena'
-                              ? 'font-semibold text-amber-800'
-                              : 'font-semibold text-blue-800'
-                          }
-                        >
-                          {mineral.classification}
-                        </span>
-                      </div>
-
-                      <div className="mt-2 flex items-center gap-2.5">
-                        <span
-                          className="w-3.5 h-3.5 rounded-full border border-slate-300 shrink-0"
-                          style={{ backgroundColor: mineral.microscopy.opticalProfile.pplBaseColor }}
-                          aria-hidden="true"
+                    <div className="w-full h-36 bg-slate-100 border-b border-slate-100 overflow-hidden">
+                      {specimenPhoto ? (
+                        <img
+                          src={specimenPhoto}
+                          alt={`Muestra de mano de ${mineral.name}`}
+                          referrerPolicy="no-referrer"
+                          className="w-full h-full object-cover"
                         />
-                        <h4 className="text-base font-semibold text-slate-900 leading-tight truncate">
-                          {mineral.name}
-                        </h4>
-                      </div>
-
-                      <p className="mt-1 font-mono text-xs text-slate-600">{mineral.formula}</p>
-                      <p className="mt-2 text-xs text-slate-600 line-clamp-2">{mineral.mainMetal}</p>
+                      ) : (
+                        <MineralSpecimenArt mineral={mineral} compact />
+                      )}
                     </div>
 
-                    <div className="pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px] font-mono text-slate-500 tabular-nums">
-                      <span>Mohs {mineral.physicalProperties.mohsHardness}</span>
-                      <span>{mineral.physicalProperties.crystalSystem.split(' ')[0]}</span>
+                    <div className="p-4 flex-1 flex flex-col justify-between gap-3">
+                      <div>
+                        <div className="flex items-center justify-between gap-2 text-xs font-mono text-slate-500">
+                          <span>{mineral.catalogCode}</span>
+                          <span
+                            className={
+                              mineral.classification === 'Mena'
+                                ? 'font-semibold text-amber-800'
+                                : 'font-semibold text-blue-800'
+                            }
+                          >
+                            {mineral.classification}
+                          </span>
+                        </div>
+
+                        <div className="mt-1.5 flex items-center gap-2">
+                          <h4 className="text-base font-semibold text-slate-900 leading-tight truncate">
+                            {mineral.name}
+                          </h4>
+                        </div>
+
+                        <p className="mt-0.5 font-mono text-xs text-slate-600">{mineral.formula}</p>
+                        <p className="mt-1.5 text-xs text-slate-600 line-clamp-2">{mineral.mainMetal}</p>
+                      </div>
+
+                      <div className="pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px] font-mono text-slate-500 tabular-nums">
+                        <span>Mohs {mineral.physicalProperties.mohsHardness}</span>
+                        <span>{mineral.physicalProperties.crystalSystem.split(' ')[0]}</span>
+                      </div>
                     </div>
                   </button>
                 );
